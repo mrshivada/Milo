@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/milo.png" alt="Milo Logo" width="160" />
+<img src="milo.png" alt="Milo Logo" width="160" />
 
 # Milo
 
