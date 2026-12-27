@@ -9,8 +9,7 @@
 [![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-F74C00?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-In%20Development-FF6B35?style=for-the-badge)](#roadmap)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-222222?style=for-the-badge)](#installation)
-
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android-222222?style=for-the-badge)](#installation)
 <br />
 
 [Features](#-features) •
