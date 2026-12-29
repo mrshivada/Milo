@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Milo · Join room</title>
+  <title>Milo</title>
+
+  <!-- Discord / Open Graph Embed -->
+  <meta property="og:site_name" content="MILO">
+  <meta property="og:title" content="Milo · Shared Playlist & Listen Together">
+  <meta property="og:description" content="Open this link in Milo to view the playlist or join the room in real time.">
+  <meta property="og:image" content="https://mrshivada.github.io/Milo/milo.webp">
+  <meta property="og:url" content="https://mrshivada.github.io/Milo/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#7c9bff">
+  <meta name="twitter:card" content="summary">
+
   <style>
     :root {
       color-scheme: dark;
@@ -34,8 +45,8 @@
     }
 
     main {
-      width: min(100%, 540px);
-      padding: 32px 34px 28px;
+      width: min(100%, 480px);
+      padding: 26px 26px 22px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -44,34 +55,236 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
       color: var(--text);
       font-weight: 800;
-      font-size: 16px;
+      font-size: 14px;
       letter-spacing: .1em;
     }
 
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 28px;
+      height: 28px;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 7px;
       background: var(--surface-inner);
       border: 1px solid var(--border);
     }
 
-    .eyebrow {
-      margin-top: 28px;
+    .brand-tag {
       color: var(--accent);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: .1em;
+      letter-spacing: .08em;
       text-transform: uppercase;
     }
 
+    /* ---- COMPACT SPOTIFY-LIKE PLAYLIST EMBED ---- */
+    .embed-card {
+      background: var(--surface-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .embed-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pl-cover {
+      width: 84px;
+      height: 84px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .pl-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pl-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pl-sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pl-open-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pl-save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0c0e12;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .15s;
+    }
+
+    .pl-save-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .pl-tracks {
+      display: flex;
+      flex-direction: column;
+      max-height: 156px; /* Tam 3 şarkı görünür, aşağı kaydırılır */
+      overflow-y: auto;
+      padding: 6px 8px;
+      gap: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .pl-tracks::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .pl-tracks::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .pl-tracks::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .pl-item {
+      display: grid;
+      grid-template-columns: 20px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 10px;
+      border-radius: 7px;
+      transition: background .12s;
+    }
+
+    .pl-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .pl-item.is-blurred {
+      filter: blur(2.5px);
+      opacity: .5;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .pl-idx {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pl-info {
+      min-width: 0;
+    }
+
+    .pl-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pl-item-artist {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .pl-dur {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pl-more-wrap {
+      position: relative;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .pl-more-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(19,22,28,0.18) 0%, rgba(19,22,28,0.92) 72%);
+      text-align: center;
+    }
+
+    .pl-more-overlay span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .pl-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .pl-share-id {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: .06em;
+    }
+
+    /* ---- ROOM VIEW ---- */
     h1 {
-      margin: 8px 0 10px;
-      font-size: clamp(28px, 6vw, 40px);
+      margin: 6px 0 8px;
+      font-size: clamp(26px, 6vw, 36px);
       line-height: 1.08;
       letter-spacing: -.03em;
       color: var(--text);
@@ -85,8 +298,8 @@
     }
 
     .live-card {
-      margin: 20px 0 14px;
-      padding: 18px;
+      margin: 18px 0 14px;
+      padding: 16px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--surface-inner);
@@ -154,210 +367,31 @@
       flex-shrink: 0;
     }
 
-    .track-info {
-      min-width: 0;
-      flex: 1;
-    }
+    .track-info { min-width: 0; flex: 1; }
+    .track-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+    .track-title { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-artist { margin-top: 2px; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-status { margin-top: 6px; color: var(--accent); font-size: 11px; font-weight: 700; }
 
-    .track-label {
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .08em;
-    }
-
-    .track-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-artist {
-      margin-top: 2px;
-      color: var(--muted);
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-status {
-      margin-top: 6px;
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .progress-wrap {
-      margin: 12px 0 0 72px;
-    }
-
-    .progress {
-      height: 4px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--accent);
-      transition: width .25s linear;
-    }
-
-    .progress-times {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 5px;
-      font-size: 11px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
+    .progress-wrap { margin: 12px 0 0 72px; }
+    .progress { height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width .25s linear; }
+    .progress-times { display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
     .room-card {
       margin: 14px 0;
-      padding: 16px 18px;
+      padding: 14px 16px;
       border-radius: 10px;
       background: var(--bg);
       border: 1px solid var(--border);
     }
 
-    .room-label {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-    }
-
-    .room {
-      margin-top: 6px;
-      color: var(--accent);
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-
-    /* Playlist preview */
-    .pl-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .pl-cover {
-      width: 68px;
-      height: 68px;
-      border-radius: 8px;
-      object-fit: cover;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .pl-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .pl-sub {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .pl-tracks {
-      margin-top: 14px;
-      padding-top: 12px;
-      padding-right: 4px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      gap: 8px;
-      max-height: 176px; /* ~3 şarkı görünür, aşağı kaydırılır */
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border) transparent;
-    }
-
-    .pl-tracks::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .pl-tracks::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .pl-tracks::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 999px;
-    }
-
-    .pl-item {
-      padding: 8px 10px;
-      border-radius: 7px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      min-width: 0;
-    }
-
-    .pl-item.is-blurred {
-      filter: blur(2.5px);
-      opacity: .55;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .pl-item-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pl-item-artist {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pl-more-wrap {
-      position: relative;
-      margin-top: 2px;
-      border-radius: 7px;
-      overflow: hidden;
-    }
-
-    .pl-more-overlay {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(180deg, rgba(19,22,28,0.15) 0%, rgba(19,22,28,0.88) 70%);
-      padding: 8px 12px;
-      text-align: center;
-    }
-
-    .pl-more-overlay span {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: .01em;
-    }
+    .room-label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+    .room { margin-top: 4px; color: var(--accent); font-size: 28px; font-weight: 800; letter-spacing: .12em; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 
     .state {
-      margin: 14px 0;
-      padding: 11px 14px;
+      margin: 12px 0;
+      padding: 10px 12px;
       border-radius: 8px;
       background: var(--surface-inner);
       border: 1px solid var(--border);
@@ -365,23 +399,12 @@
       font-size: 13px;
       font-weight: 600;
     }
+    .state.error { background: var(--error-bg); color: var(--error-text); border-color: var(--error-border); }
+    .state.ok { padding: 0; background: transparent; color: var(--muted); border: 0; }
 
-    .state.error {
-      background: var(--error-bg);
-      color: var(--error-text);
-      border-color: var(--error-border);
-    }
-
-    .state.ok {
-      padding: 0;
-      background: transparent;
-      color: var(--muted);
-      border: 0;
-    }
-
-    a {
+    a.primary-btn {
       display: block;
-      padding: 13px 20px;
+      padding: 12px 18px;
       border-radius: 8px;
       background: var(--accent);
       color: #0c0e12;
@@ -391,36 +414,25 @@
       text-decoration: none;
       transition: background .15s;
     }
+    a.primary-btn:hover { background: var(--accent-hover); }
+    a.primary-btn.disabled { pointer-events: none; opacity: .45; }
 
-    a:hover {
-      background: var(--accent-hover);
-    }
-
-    a.disabled {
-      pointer-events: none;
-      opacity: .45;
-    }
-
-    .hint {
-      margin: 16px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
-
+    .hint { margin: 14px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <main>
     <div class="brand">
-      <img src="./milo.webp" alt="Milo logo">
-      <div>MILO</div>
+      <div class="brand-left">
+        <img src="./milo.webp" alt="Milo logo">
+        <div>MILO</div>
+      </div>
+      <div class="brand-tag" id="mode-tag">Listen Together</div>
     </div>
 
     <!-- ROOM VIEW -->
     <section id="room-view">
-      <div class="eyebrow">Listen Together</div>
       <h1>Meet in the music.</h1>
       <p>A friend invited you to a Milo room. Join now and listen to the same music in real time.</p>
 
@@ -456,35 +468,31 @@
       </div>
 
       <div class="state" id="state">Checking room…</div>
-      <a id="open" class="disabled" href="#">Open Milo and join</a>
+      <a id="open" class="primary-btn disabled" href="#">Open Milo and join</a>
       <p class="hint">If the app doesn't open, launch Milo and enter the room code above.</p>
     </section>
 
-    <!-- PLAYLIST VIEW -->
+    <!-- PLAYLIST VIEW (COMPACT EMBED) -->
     <section id="playlist-view" class="hidden">
-      <div class="eyebrow">Shared Playlist</div>
-      <h1>Open this playlist.</h1>
-      <p>Someone shared a Milo playlist with you. Open it in the desktop app to listen and save it.</p>
-
-      <div class="live-card">
-        <div class="pl-header">
+      <div class="embed-card">
+        <div class="embed-top">
           <img class="pl-cover" id="pl-cover" src="./milo.webp" alt="Playlist cover">
-          <div class="track-info">
+          <div class="pl-meta">
             <div class="pl-title" id="pl-title">Loading playlist…</div>
             <div class="pl-sub" id="pl-sub">Checking Supabase…</div>
+            <div class="pl-open-row">
+              <a class="pl-save-btn" id="pl-open" href="#">▶ Open in Milo</a>
+            </div>
           </div>
         </div>
+
         <div class="pl-tracks hidden" id="pl-tracks"></div>
       </div>
 
-      <div class="room-card">
-        <div class="room-label">SHARE ID</div>
-        <div class="room" id="pl-code">---</div>
+      <div class="pl-footer">
+        <span id="pl-state">Loading playlist…</span>
+        <span class="pl-share-id" id="pl-code">---</span>
       </div>
-
-      <div class="state" id="pl-state">Loading playlist…</div>
-      <a id="pl-open" href="#">Open in Milo</a>
-      <p class="hint">If the app doesn't open, make sure Milo is installed on your PC.</p>
     </section>
   </main>
 
@@ -496,11 +504,18 @@
 
     if (playlistId) {
       document.title = 'Milo · Shared Playlist';
+      document.querySelector('#mode-tag').textContent = 'Playlist';
       document.querySelector('#room-view').classList.add('hidden');
       document.querySelector('#playlist-view').classList.remove('hidden');
       loadPlaylist(playlistId);
     } else {
       initRoomMode();
+    }
+
+    function fmtDuration(ms) {
+      if (!ms || ms < 0 || !isFinite(ms)) return '';
+      const totalSec = Math.floor(ms / 1000);
+      return Math.floor(totalSec / 60) + ':' + String(totalSec % 60).padStart(2, '0');
     }
 
     async function loadPlaylist(id) {
@@ -527,8 +542,7 @@
         if (!pl) {
           titleEl.textContent = 'Playlist ready in Milo';
           subEl.textContent = 'Preview unavailable or private';
-          stateEl.textContent = 'Click below to open this playlist directly in Milo.';
-          stateEl.className = 'state ok';
+          stateEl.textContent = 'Open in Milo to view tracks';
           return;
         }
 
@@ -537,7 +551,7 @@
         const tracks = Array.isArray(pl.tracks) ? pl.tracks : [];
 
         titleEl.textContent = name;
-        subEl.textContent = tracks.length ? `${tracks.length} tracks` : 'Milo playlist';
+        subEl.textContent = tracks.length ? `${tracks.length} tracks · Milo` : 'Milo playlist';
         if (cover && /^https?:\/\//i.test(cover)) coverEl.src = cover;
 
         if (tracks.length) {
@@ -552,14 +566,30 @@
             if (remaining > 0 && idx >= previewLimit - 2) {
               item.classList.add('is-blurred');
             }
+
+            const num = document.createElement('div');
+            num.className = 'pl-idx';
+            num.textContent = String(idx + 1);
+
+            const info = document.createElement('div');
+            info.className = 'pl-info';
             const tt = document.createElement('div');
             tt.className = 'pl-item-title';
             tt.textContent = t.title || t.track_name || t.name || 'Track';
             const ta = document.createElement('div');
             ta.className = 'pl-item-artist';
             ta.textContent = t.artist || t.artists || '';
-            item.appendChild(tt);
-            if (ta.textContent) item.appendChild(ta);
+            info.appendChild(tt);
+            if (ta.textContent) info.appendChild(ta);
+
+            const dur = document.createElement('div');
+            dur.className = 'pl-dur';
+            const ms = t.duration_ms ?? t.durationMs ?? (t.duration_sec ? t.duration_sec * 1000 : 0);
+            dur.textContent = fmtDuration(ms);
+
+            item.appendChild(num);
+            item.appendChild(info);
+            item.appendChild(dur);
 
             if (remaining > 0 && idx === previewLimit - 1) {
               const wrap = document.createElement('div');
@@ -582,12 +612,10 @@
         }
 
         stateEl.textContent = 'Ready to import in Milo';
-        stateEl.className = 'state ok';
       } catch (_) {
         titleEl.textContent = 'Shared Playlist';
         subEl.textContent = 'Open in Milo to view tracks';
-        stateEl.textContent = 'Preview could not be loaded, but you can still open it in Milo.';
-        stateEl.className = 'state ok';
+        stateEl.textContent = 'Preview unavailable';
       }
     }
 
@@ -609,20 +637,7 @@
       const timeCurrent = document.querySelector('#time-current');
       const timeTotal = document.querySelector('#time-total');
 
-      let playbackState = {
-        positionMs: 0,
-        durationMs: 0,
-        isPlaying: false,
-        syncedAt: Date.now()
-      };
-
-      function formatTime(ms) {
-        if (!ms || ms < 0 || !isFinite(ms)) return '0:00';
-        const totalSec = Math.floor(ms / 1000);
-        const min = Math.floor(totalSec / 60);
-        const sec = totalSec % 60;
-        return min + ':' + String(sec).padStart(2, '0');
-      }
+      let playbackState = { positionMs: 0, durationMs: 0, isPlaying: false, syncedAt: Date.now() };
 
       function renderProgress() {
         const elapsed = playbackState.isPlaying ? (Date.now() - playbackState.syncedAt) : 0;
@@ -631,8 +646,8 @@
           : Math.max(0, playbackState.positionMs + elapsed);
         const pct = playbackState.durationMs > 0 ? Math.min(100, (pos / playbackState.durationMs) * 100) : 0;
         progressFill.style.width = pct + '%';
-        timeCurrent.textContent = formatTime(pos);
-        timeTotal.textContent = formatTime(playbackState.durationMs);
+        timeCurrent.textContent = fmtDuration(pos) || '0:00';
+        timeTotal.textContent = fmtDuration(playbackState.durationMs) || '0:00';
       }
 
       setInterval(renderProgress, 500);
@@ -643,9 +658,7 @@
           const img = document.createElement('img');
           img.src = avatarUrl;
           img.alt = name;
-          img.onerror = () => {
-            ownerAvatar.textContent = (name || 'M').trim().charAt(0).toUpperCase() || 'M';
-          };
+          img.onerror = () => { ownerAvatar.textContent = (name || 'M').trim().charAt(0).toUpperCase() || 'M'; };
           ownerAvatar.appendChild(img);
         } else {
           ownerAvatar.textContent = (name || 'M').trim().charAt(0).toUpperCase() || 'M';
@@ -673,9 +686,7 @@
           playbackState.positionMs = pos + drift;
           playbackState.syncedAt = Date.now();
         }
-        if (typeof dur === 'number' && dur > 0) {
-          playbackState.durationMs = dur;
-        }
+        if (typeof dur === 'number' && dur > 0) playbackState.durationMs = dur;
         renderProgress();
       }
 
