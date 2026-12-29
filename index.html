@@ -312,10 +312,23 @@
     const trackStatus = document.querySelector('#track-status');
     const cover = document.querySelector('#cover');
 
+    function updateTrack(data) {
+      if (!data) return;
+      const title = data.track_name || data.title;
+      const artist = data.artists || data.artist;
+      const img = data.cover_url || data.thumbnail;
+      if (title) trackTitle.textContent = title;
+      if (artist) trackArtist.textContent = artist;
+      if (typeof data.is_playing === 'boolean') {
+        trackStatus.textContent = data.is_playing ? 'Şu anda dinleniyor' : 'Duraklatıldı';
+      }
+      if (img) cover.src = img;
+    }
+
     function presencePeople(presence, ignoredKey) {
       return Object.entries(presence || {}).filter(([name]) => name !== ignoredKey).map(([name, value]) => {
-        const display = value?.metas?.[0]?.name || name;
-        return { key: name, name: display };
+        const meta = value?.metas?.[0] || {};
+        return { key: name, name: meta.name || name, meta };
       });
     }
 
@@ -325,6 +338,7 @@
       owner.textContent = person.name;
       ownerSub.textContent = 'Milo odası';
       ownerAvatar.textContent = person.name.trim().charAt(0).toUpperCase() || 'M';
+      updateTrack(person.meta);
     }
 
     function invalid(message) {
@@ -360,11 +374,7 @@
           open.classList.remove('disabled');
         }
         if (data.event === 'broadcast' && data.payload?.event === 'playback') {
-          const playback = data.payload.payload || {};
-          if (playback.track_name) trackTitle.textContent = playback.track_name;
-          if (playback.artists) trackArtist.textContent = playback.artists;
-          trackStatus.textContent = playback.is_playing ? 'Şu anda dinleniyor' : 'Duraklatıldı';
-          if (playback.cover_url) cover.src = playback.cover_url;
+          updateTrack(data.payload.payload || {});
         }
       };
       ws.onerror = fail;
