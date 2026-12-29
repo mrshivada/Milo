@@ -442,8 +442,8 @@
   </main>
 
   <script>
-    const SUPABASE_URL = 'https://pwtkbnlpkshizmmqovti.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_64rQNYQwMcMLIsEr66lzxA_ge-RBJ5O';
+    const SUPABASE_URL = 'https://pyejhdzburqczorkxzyx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_oDkKHFnAw2eZtAMjb1cAcQ_mt-qS38p';
     const params = new URLSearchParams(location.search);
     const playlistId = (params.get('playlist') || '').trim().replace(/[^A-Za-z0-9_-]/g, '');
 
@@ -638,7 +638,7 @@
         if (!valid) { invalid('No valid room code provided.'); return; }
         const key = 'invite-preview-' + Math.random().toString(36).slice(2, 10);
         const topic = `realtime:${room}`;
-        const ws = new WebSocket(`wss://pwtkbnlpkshizmmqovti.supabase.co/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_KEY)}&vsn=1.0.0`);
+        const ws = new WebSocket(`wss://pyejhdzburqczorkxzyx.supabase.co/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_KEY)}&vsn=1.0.0`);
         let settled = false;
         const fail = () => { if (!settled) { settled = true; try { ws.close(); } catch (_) {} invalid('This room was not found or is no longer active.'); } };
         const timer = setTimeout(fail, 6500);
