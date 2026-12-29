@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milo · Odaya katıl</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0e12;
+      --surface: #101216;
+      --surface-inner: #13161c;
+      --border: #1e2128;
+      --text: #eceef2;
+      --muted: #858b98;
+      --accent: #7c9bff;
+      --accent-hover: #90abff;
+      --error-bg: #201315;
+      --error-border: #4d252a;
+      --error-text: #ff8f8f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+    }
+
+    main {
+      width: min(100%, 540px);
+      padding: 32px 34px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: .1em;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--surface-inner);
+      border: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      margin-top: 28px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(28px, 6vw, 40px);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .live-card {
+      margin: 20px 0 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-inner);
+    }
+
+    .live-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .live-head > span:last-child {
+      display: grid;
+      gap: 2px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .live-head small {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0c0e12;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .track {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cover {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .track-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .track-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .track-artist {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .track-status {
+      margin-top: 6px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .progress {
+      height: 4px;
+      margin: 12px 0 0 72px;
+      border-radius: 999px;
+      background: var(--border);
+    }
+
+    .room-card {
+      margin: 14px 0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .room-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .room {
+      margin-top: 6px;
+      color: var(--accent);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .state {
+      margin: 14px 0;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--surface-inner);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .state.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+    }
+
+    .state.ok {
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+    }
+
+    a {
+      display: block;
+      padding: 13px 20px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0c0e12;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .15s;
+    }
+
+    a:hover {
+      background: var(--accent-hover);
+    }
+
+    a.disabled {
+      pointer-events: none;
+      opacity: .45;
+    }
+
+    .hint {
+      margin: 16px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <img src="./logo.png" alt="Milo logosu">
+      <div>MILO</div>
+    </div>
+
+    <div class="eyebrow">Birlikte Dinle</div>
+    <h1>Aynı müzikte buluşun.</h1>
+    <p>Bir arkadaşın seni Milo odasına davet etti. Odaya katıl ve aynı müziği eş zamanlı dinle.</p>
+
+    <div class="live-card">
+      <div class="live-head">
+        <span class="avatar" id="owner-avatar">O</span>
+        <span>
+          <strong id="owner">Oda sahibi</strong>
+          <small id="owner-sub">Milo odası</small>
+        </span>
+      </div>
+      <div class="track">
+        <img class="cover" id="cover" src="./logo.png" alt="Şarkı kapağı">
+        <div>
+          <div class="track-label">ŞU ANDA DİNLİYOR</div>
+          <div class="track-title" id="track-title">Şarkı bekleniyor</div>
+          <div class="track-artist" id="track-artist">Odaya katılınca burada görünecek</div>
+          <div class="track-status" id="track-status">Hazır</div>
+        </div>
+      </div>
+      <div class="progress"></div>
+    </div>
+
+    <div class="room-card">
+      <div class="room-label">ODA KODU</div>
+      <div class="room" id="room">---</div>
+    </div>
+
+    <div class="state" id="state">Oda kontrol ediliyor…</div>
+    <a id="open" class="disabled" href="#">Milo’yu aç ve katıl</a>
+    <p class="hint">Uygulama açılmazsa Milo’yu çalıştırıp yukarıdaki oda kodunu gir.</p>
+  </main>
+
+  <script>
+    const room = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
+    const valid = /^[A-Z0-9]{4,12}$/.test(room);
+    const state = document.querySelector('#state');
+    document.querySelector('#room').textContent = valid ? room : 'GEÇERSİZ';
+    const open = document.querySelector('#open');
+    const owner = document.querySelector('#owner');
+    const ownerSub = document.querySelector('#owner-sub');
+    const ownerAvatar = document.querySelector('#owner-avatar');
+    const trackTitle = document.querySelector('#track-title');
+    const trackArtist = document.querySelector('#track-artist');
+    const trackStatus = document.querySelector('#track-status');
+    const cover = document.querySelector('#cover');
+
+    function presencePeople(presence, ignoredKey) {
+      return Object.entries(presence || {}).filter(([name]) => name !== ignoredKey).map(([name, value]) => {
+        const display = value?.metas?.[0]?.name || name;
+        return { key: name, name: display };
+      });
+    }
+
+    function showOwner(people) {
+      if (!people.length) return;
+      const person = people[0];
+      owner.textContent = person.name;
+      ownerSub.textContent = 'Milo odası';
+      ownerAvatar.textContent = person.name.trim().charAt(0).toUpperCase() || 'M';
+    }
+
+    function invalid(message) {
+      state.textContent = message;
+      state.className = 'state error';
+      open.textContent = 'Oda bulunamadı';
+      open.removeAttribute('href');
+      open.classList.add('disabled');
+    }
+
+    function checkRoom() {
+      if (!valid) { invalid('Geçerli bir oda kodu yok.'); return; }
+      const key = 'invite-preview-' + Math.random().toString(36).slice(2, 10);
+      const topic = `realtime:${room}`;
+      const ws = new WebSocket(`wss://pwtkbnlpkshizmmqovti.supabase.co/realtime/v1/websocket?apikey=${encodeURIComponent('sb_publishable_64rQNYQwMcMLIsEr66lzxA_ge-RBJ5O')}&vsn=1.0.0`);
+      let settled = false;
+      const fail = () => { if (!settled) { settled = true; try { ws.close(); } catch (_) {} invalid('Bu oda bulunamadı veya artık aktif değil.'); } };
+      const timer = setTimeout(fail, 6500);
+      ws.onopen = () => ws.send(JSON.stringify({ topic, event: 'phx_join', ref: '1', join_ref: '1', payload: { config: { broadcast: { ack: true, self: false }, presence: { enabled: true, key }, private: false } } }));
+      ws.onmessage = event => {
+        let data; try { data = JSON.parse(event.data); } catch (_) { return; }
+        if (data.event === 'presence_state' || data.event === 'presence_diff') {
+          const presence = data.event === 'presence_state'
+            ? ((data.payload && (data.payload.presence || data.payload)) || {})
+            : ((data.payload && data.payload.joins) || {});
+          const people = presencePeople(presence, key);
+          if (!people.length) return;
+          showOwner(people);
+          settled = true; clearTimeout(timer);
+          state.textContent = people.length + ' kişi odada';
+          state.className = 'state ok';
+          open.href = `milo://join?room=${encodeURIComponent(room)}`;
+          open.classList.remove('disabled');
+        }
+        if (data.event === 'broadcast' && data.payload?.event === 'playback') {
+          const playback = data.payload.payload || {};
+          if (playback.track_name) trackTitle.textContent = playback.track_name;
+          if (playback.artists) trackArtist.textContent = playback.artists;
+          trackStatus.textContent = playback.is_playing ? 'Şu anda dinleniyor' : 'Duraklatıldı';
+          if (playback.cover_url) cover.src = playback.cover_url;
+        }
+      };
+      ws.onerror = fail;
+      ws.onclose = () => { if (!settled) fail(); };
+    }
+
+    checkRoom();
+  </script>
+</body>
+</html>
