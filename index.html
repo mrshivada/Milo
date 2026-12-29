@@ -244,6 +244,70 @@
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     }
 
+    /* Playlist preview */
+    .pl-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pl-cover {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .pl-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pl-sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pl-tracks {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .pl-item {
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .pl-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pl-item-artist {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .state {
       margin: 14px 0;
       padding: 11px 14px;
@@ -296,6 +360,8 @@
       color: var(--muted);
       text-align: center;
     }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -305,192 +371,303 @@
       <div>MILO</div>
     </div>
 
-    <div class="eyebrow">Listen Together</div>
-    <h1>Meet in the music.</h1>
-    <p>A friend invited you to a Milo room. Join now and listen to the same music in real time.</p>
+    <!-- ROOM VIEW -->
+    <section id="room-view">
+      <div class="eyebrow">Listen Together</div>
+      <h1>Meet in the music.</h1>
+      <p>A friend invited you to a Milo room. Join now and listen to the same music in real time.</p>
 
-    <div class="live-card">
-      <div class="live-head">
-        <span class="avatar" id="owner-avatar">H</span>
-        <span>
-          <strong id="owner">Host</strong>
-          <small id="owner-sub">Milo room</small>
-        </span>
-      </div>
-      <div class="track">
-        <img class="cover" id="cover" src="./milo.webp" alt="Album cover">
-        <div class="track-info">
-          <div class="track-label">NOW PLAYING</div>
-          <div class="track-title" id="track-title">Waiting for track</div>
-          <div class="track-artist" id="track-artist">Will appear when you join the room</div>
-          <div class="track-status" id="track-status">Ready</div>
+      <div class="live-card">
+        <div class="live-head">
+          <span class="avatar" id="owner-avatar">H</span>
+          <span>
+            <strong id="owner">Host</strong>
+            <small id="owner-sub">Milo room</small>
+          </span>
+        </div>
+        <div class="track">
+          <img class="cover" id="cover" src="./milo.webp" alt="Album cover">
+          <div class="track-info">
+            <div class="track-label">NOW PLAYING</div>
+            <div class="track-title" id="track-title">Waiting for track</div>
+            <div class="track-artist" id="track-artist">Will appear when you join the room</div>
+            <div class="track-status" id="track-status">Ready</div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-times">
+            <span id="time-current">0:00</span>
+            <span id="time-total">0:00</span>
+          </div>
         </div>
       </div>
-      <div class="progress-wrap">
-        <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
-        <div class="progress-times">
-          <span id="time-current">0:00</span>
-          <span id="time-total">0:00</span>
-        </div>
+
+      <div class="room-card">
+        <div class="room-label">ROOM CODE</div>
+        <div class="room" id="room">---</div>
       </div>
-    </div>
 
-    <div class="room-card">
-      <div class="room-label">ROOM CODE</div>
-      <div class="room" id="room">---</div>
-    </div>
+      <div class="state" id="state">Checking room…</div>
+      <a id="open" class="disabled" href="#">Open Milo and join</a>
+      <p class="hint">If the app doesn't open, launch Milo and enter the room code above.</p>
+    </section>
 
-    <div class="state" id="state">Checking room…</div>
-    <a id="open" class="disabled" href="#">Open Milo and join</a>
-    <p class="hint">If the app doesn't open, launch Milo and enter the room code above.</p>
+    <!-- PLAYLIST VIEW -->
+    <section id="playlist-view" class="hidden">
+      <div class="eyebrow">Shared Playlist</div>
+      <h1>Open this playlist.</h1>
+      <p>Someone shared a Milo playlist with you. Open it in the desktop app to listen and save it.</p>
+
+      <div class="live-card">
+        <div class="pl-header">
+          <img class="pl-cover" id="pl-cover" src="./milo.webp" alt="Playlist cover">
+          <div class="track-info">
+            <div class="pl-title" id="pl-title">Loading playlist…</div>
+            <div class="pl-sub" id="pl-sub">Checking Supabase…</div>
+          </div>
+        </div>
+        <div class="pl-tracks hidden" id="pl-tracks"></div>
+      </div>
+
+      <div class="room-card">
+        <div class="room-label">SHARE ID</div>
+        <div class="room" id="pl-code">---</div>
+      </div>
+
+      <div class="state" id="pl-state">Loading playlist…</div>
+      <a id="pl-open" href="#">Open in Milo</a>
+      <p class="hint">If the app doesn't open, make sure Milo is installed on your PC.</p>
+    </section>
   </main>
 
   <script>
-    const rawRoom = new URLSearchParams(location.search).get('room') || '';
-    const room = rawRoom.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-    const valid = room.length >= 3 && room.length <= 24;
-    const state = document.querySelector('#state');
-    document.querySelector('#room').textContent = valid ? room : 'INVALID';
-    const open = document.querySelector('#open');
-    const owner = document.querySelector('#owner');
-    const ownerSub = document.querySelector('#owner-sub');
-    const ownerAvatar = document.querySelector('#owner-avatar');
-    const trackTitle = document.querySelector('#track-title');
-    const trackArtist = document.querySelector('#track-artist');
-    const trackStatus = document.querySelector('#track-status');
-    const cover = document.querySelector('#cover');
-    const progressFill = document.querySelector('#progress-fill');
-    const timeCurrent = document.querySelector('#time-current');
-    const timeTotal = document.querySelector('#time-total');
+    const SUPABASE_URL = 'https://pwtkbnlpkshizmmqovti.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_64rQNYQwMcMLIsEr66lzxA_ge-RBJ5O';
+    const params = new URLSearchParams(location.search);
+    const playlistId = (params.get('playlist') || '').trim().replace(/[^A-Za-z0-9_-]/g, '');
 
-    let playbackState = {
-      positionMs: 0,
-      durationMs: 0,
-      isPlaying: false,
-      syncedAt: Date.now()
-    };
-
-    function formatTime(ms) {
-      if (!ms || ms < 0 || !isFinite(ms)) return '0:00';
-      const totalSec = Math.floor(ms / 1000);
-      const min = Math.floor(totalSec / 60);
-      const sec = totalSec % 60;
-      return min + ':' + String(sec).padStart(2, '0');
+    if (playlistId) {
+      document.title = 'Milo · Shared Playlist';
+      document.querySelector('#room-view').classList.add('hidden');
+      document.querySelector('#playlist-view').classList.remove('hidden');
+      loadPlaylist(playlistId);
+    } else {
+      initRoomMode();
     }
 
-    function renderProgress() {
-      const elapsed = playbackState.isPlaying ? (Date.now() - playbackState.syncedAt) : 0;
-      const pos = playbackState.durationMs > 0
-        ? Math.min(playbackState.positionMs + elapsed, playbackState.durationMs)
-        : Math.max(0, playbackState.positionMs + elapsed);
-      const pct = playbackState.durationMs > 0 ? Math.min(100, (pos / playbackState.durationMs) * 100) : 0;
-      progressFill.style.width = pct + '%';
-      timeCurrent.textContent = formatTime(pos);
-      timeTotal.textContent = formatTime(playbackState.durationMs);
-    }
+    async function loadPlaylist(id) {
+      const codeEl = document.querySelector('#pl-code');
+      const titleEl = document.querySelector('#pl-title');
+      const subEl = document.querySelector('#pl-sub');
+      const coverEl = document.querySelector('#pl-cover');
+      const tracksEl = document.querySelector('#pl-tracks');
+      const stateEl = document.querySelector('#pl-state');
+      const openEl = document.querySelector('#pl-open');
 
-    setInterval(renderProgress, 500);
+      codeEl.textContent = id;
+      openEl.href = `milo://playlist?id=${encodeURIComponent(id)}`;
 
-    function setOwnerAvatar(name, avatarUrl) {
-      if (avatarUrl) {
-        ownerAvatar.innerHTML = '';
-        const img = document.createElement('img');
-        img.src = avatarUrl;
-        img.alt = name;
-        img.onerror = () => {
-          ownerAvatar.textContent = (name || 'M').trim().charAt(0).toUpperCase() || 'M';
-        };
-        ownerAvatar.appendChild(img);
-      } else {
-        ownerAvatar.textContent = (name || 'M').trim().charAt(0).toUpperCase() || 'M';
-      }
-    }
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/playlists?share_id=eq.${encodeURIComponent(id)}&select=*`,
+          { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
+        );
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rows = await res.json();
+        const pl = rows && rows[0];
 
-    function updateTrack(data) {
-      if (!data) return;
-      const title = data.track_name || data.title;
-      const artist = data.artists || data.artist;
-      const img = data.cover_url || data.thumbnail;
-      if (title) trackTitle.textContent = title;
-      if (artist) trackArtist.textContent = artist;
-      if (typeof data.is_playing === 'boolean') {
-        trackStatus.textContent = data.is_playing ? 'Playing now' : 'Paused';
-        playbackState.isPlaying = data.is_playing;
-      }
-      if (img) cover.src = img;
-
-      const pos = data.position_ms ?? data.positionMs;
-      const dur = data.duration_ms ?? data.durationMs ?? (data.duration_sec ? data.duration_sec * 1000 : undefined);
-      if (typeof pos === 'number') {
-        const sentAt = data.sent_at_unix_ms || Date.now();
-        const drift = playbackState.isPlaying ? Math.max(0, Date.now() - sentAt) : 0;
-        playbackState.positionMs = pos + drift;
-        playbackState.syncedAt = Date.now();
-      }
-      if (typeof dur === 'number' && dur > 0) {
-        playbackState.durationMs = dur;
-      }
-      renderProgress();
-    }
-
-    function presencePeople(presence, ignoredKey) {
-      return Object.entries(presence || {}).filter(([name]) => name !== ignoredKey).map(([name, value]) => {
-        const meta = value?.metas?.[0] || {};
-        return { key: name, name: meta.name || name, meta };
-      });
-    }
-
-    function showOwner(people) {
-      if (!people.length) return;
-      const person = people[0];
-      owner.textContent = person.name;
-      ownerSub.textContent = 'Milo room';
-      const avatarUrl = person.meta.avatar_url || person.meta.avatarUrl || person.meta.avatar || person.meta.profile_pic || person.meta.photo_url;
-      setOwnerAvatar(person.name, avatarUrl);
-      updateTrack(person.meta);
-    }
-
-    function invalid(message) {
-      state.textContent = message;
-      state.className = 'state error';
-      open.textContent = 'Room not found';
-      open.removeAttribute('href');
-      open.classList.add('disabled');
-    }
-
-    function checkRoom() {
-      if (!valid) { invalid('No valid room code provided.'); return; }
-      const key = 'invite-preview-' + Math.random().toString(36).slice(2, 10);
-      const topic = `realtime:${room}`;
-      const ws = new WebSocket(`wss://pwtkbnlpkshizmmqovti.supabase.co/realtime/v1/websocket?apikey=${encodeURIComponent('sb_publishable_64rQNYQwMcMLIsEr66lzxA_ge-RBJ5O')}&vsn=1.0.0`);
-      let settled = false;
-      const fail = () => { if (!settled) { settled = true; try { ws.close(); } catch (_) {} invalid('This room was not found or is no longer active.'); } };
-      const timer = setTimeout(fail, 6500);
-      ws.onopen = () => ws.send(JSON.stringify({ topic, event: 'phx_join', ref: '1', join_ref: '1', payload: { config: { broadcast: { ack: true, self: false }, presence: { enabled: true, key }, private: false } } }));
-      ws.onmessage = event => {
-        let data; try { data = JSON.parse(event.data); } catch (_) { return; }
-        if (data.event === 'presence_state' || data.event === 'presence_diff') {
-          const presence = data.event === 'presence_state'
-            ? ((data.payload && (data.payload.presence || data.payload)) || {})
-            : ((data.payload && data.payload.joins) || {});
-          const people = presencePeople(presence, key);
-          if (!people.length) return;
-          showOwner(people);
-          settled = true; clearTimeout(timer);
-          state.textContent = people.length + (people.length === 1 ? ' person in room' : ' people in room');
-          state.className = 'state ok';
-          open.href = `milo://join?room=${encodeURIComponent(room)}`;
-          open.classList.remove('disabled');
+        if (!pl) {
+          titleEl.textContent = 'Playlist ready in Milo';
+          subEl.textContent = 'Preview unavailable or private';
+          stateEl.textContent = 'Click below to open this playlist directly in Milo.';
+          stateEl.className = 'state ok';
+          return;
         }
-        if (data.event === 'broadcast' && data.payload?.event === 'playback') {
-          updateTrack(data.payload.payload || {});
+
+        const name = pl.name || pl.title || 'Shared Playlist';
+        const cover = pl.cover_url || pl.cover || '';
+        const tracks = Array.isArray(pl.tracks) ? pl.tracks : [];
+
+        titleEl.textContent = name;
+        subEl.textContent = tracks.length ? `${tracks.length} tracks` : 'Milo playlist';
+        if (cover && /^https?:\/\//i.test(cover)) coverEl.src = cover;
+
+        if (tracks.length) {
+          tracksEl.innerHTML = '';
+          tracks.slice(0, 10).forEach(t => {
+            const item = document.createElement('div');
+            item.className = 'pl-item';
+            const tt = document.createElement('div');
+            tt.className = 'pl-item-title';
+            tt.textContent = t.title || t.track_name || t.name || 'Track';
+            const ta = document.createElement('div');
+            ta.className = 'pl-item-artist';
+            ta.textContent = t.artist || t.artists || '';
+            item.appendChild(tt);
+            if (ta.textContent) item.appendChild(ta);
+            tracksEl.appendChild(item);
+          });
+          tracksEl.classList.remove('hidden');
         }
+
+        stateEl.textContent = 'Ready to import in Milo';
+        stateEl.className = 'state ok';
+      } catch (_) {
+        titleEl.textContent = 'Shared Playlist';
+        subEl.textContent = 'Open in Milo to view tracks';
+        stateEl.textContent = 'Preview could not be loaded, but you can still open it in Milo.';
+        stateEl.className = 'state ok';
+      }
+    }
+
+    function initRoomMode() {
+      const rawRoom = params.get('room') || '';
+      const room = rawRoom.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      const valid = room.length >= 3 && room.length <= 24;
+      const state = document.querySelector('#state');
+      document.querySelector('#room').textContent = valid ? room : 'INVALID';
+      const open = document.querySelector('#open');
+      const owner = document.querySelector('#owner');
+      const ownerSub = document.querySelector('#owner-sub');
+      const ownerAvatar = document.querySelector('#owner-avatar');
+      const trackTitle = document.querySelector('#track-title');
+      const trackArtist = document.querySelector('#track-artist');
+      const trackStatus = document.querySelector('#track-status');
+      const cover = document.querySelector('#cover');
+      const progressFill = document.querySelector('#progress-fill');
+      const timeCurrent = document.querySelector('#time-current');
+      const timeTotal = document.querySelector('#time-total');
+
+      let playbackState = {
+        positionMs: 0,
+        durationMs: 0,
+        isPlaying: false,
+        syncedAt: Date.now()
       };
-      ws.onerror = fail;
-      ws.onclose = () => { if (!settled) fail(); };
-    }
 
-    checkRoom();
+      function formatTime(ms) {
+        if (!ms || ms < 0 || !isFinite(ms)) return '0:00';
+        const totalSec = Math.floor(ms / 1000);
+        const min = Math.floor(totalSec / 60);
+        const sec = totalSec % 60;
+        return min + ':' + String(sec).padStart(2, '0');
+      }
+
+      function renderProgress() {
+        const elapsed = playbackState.isPlaying ? (Date.now() - playbackState.syncedAt) : 0;
+        const pos = playbackState.durationMs > 0
+          ? Math.min(playbackState.positionMs + elapsed, playbackState.durationMs)
+          : Math.max(0, playbackState.positionMs + elapsed);
+        const pct = playbackState.durationMs > 0 ? Math.min(100, (pos / playbackState.durationMs) * 100) : 0;
+        progressFill.style.width = pct + '%';
+        timeCurrent.textContent = formatTime(pos);
+        timeTotal.textContent = formatTime(playbackState.durationMs);
+      }
+
+      setInterval(renderProgress, 500);
+
+      function setOwnerAvatar(name, avatarUrl) {
+        if (avatarUrl && /^https?:\/\//i.test(avatarUrl)) {
+          ownerAvatar.innerHTML = '';
+          const img = document.createElement('img');
+          img.src = avatarUrl;
+          img.alt = name;
+          img.onerror = () => {
+            ownerAvatar.textContent = (name || 'M').trim().charAt(0).toUpperCase() || 'M';
+          };
+          ownerAvatar.appendChild(img);
+        } else {
+          ownerAvatar.textContent = (name || 'M').trim().charAt(0).toUpperCase() || 'M';
+        }
+      }
+
+      function updateTrack(data) {
+        if (!data) return;
+        const title = data.track_name || data.title;
+        const artist = data.artists || data.artist;
+        const img = data.cover_url || data.thumbnail;
+        if (title) trackTitle.textContent = title;
+        if (artist) trackArtist.textContent = artist;
+        if (typeof data.is_playing === 'boolean') {
+          trackStatus.textContent = data.is_playing ? 'Playing now' : 'Paused';
+          playbackState.isPlaying = data.is_playing;
+        }
+        if (img) cover.src = img;
+
+        const pos = data.position_ms ?? data.positionMs;
+        const dur = data.duration_ms ?? data.durationMs ?? (data.duration_sec ? data.duration_sec * 1000 : undefined);
+        if (typeof pos === 'number') {
+          const sentAt = data.sent_at_unix_ms || Date.now();
+          const drift = playbackState.isPlaying ? Math.max(0, Date.now() - sentAt) : 0;
+          playbackState.positionMs = pos + drift;
+          playbackState.syncedAt = Date.now();
+        }
+        if (typeof dur === 'number' && dur > 0) {
+          playbackState.durationMs = dur;
+        }
+        renderProgress();
+      }
+
+      function presencePeople(presence, ignoredKey) {
+        return Object.entries(presence || {}).filter(([name]) => name !== ignoredKey).map(([name, value]) => {
+          const meta = value?.metas?.[0] || {};
+          return { key: name, name: meta.name || name, meta };
+        });
+      }
+
+      function showOwner(people) {
+        if (!people.length) return;
+        const person = people[0];
+        owner.textContent = person.name;
+        ownerSub.textContent = 'Milo room';
+        const avatarUrl = person.meta.avatar_url || person.meta.avatarUrl || person.meta.avatar || person.meta.profile_pic || person.meta.photo_url;
+        setOwnerAvatar(person.name, avatarUrl);
+        updateTrack(person.meta);
+      }
+
+      function invalid(message) {
+        state.textContent = message;
+        state.className = 'state error';
+        open.textContent = 'Room not found';
+        open.removeAttribute('href');
+        open.classList.add('disabled');
+      }
+
+      function checkRoom() {
+        if (!valid) { invalid('No valid room code provided.'); return; }
+        const key = 'invite-preview-' + Math.random().toString(36).slice(2, 10);
+        const topic = `realtime:${room}`;
+        const ws = new WebSocket(`wss://pwtkbnlpkshizmmqovti.supabase.co/realtime/v1/websocket?apikey=${encodeURIComponent(SUPABASE_KEY)}&vsn=1.0.0`);
+        let settled = false;
+        const fail = () => { if (!settled) { settled = true; try { ws.close(); } catch (_) {} invalid('This room was not found or is no longer active.'); } };
+        const timer = setTimeout(fail, 6500);
+        ws.onopen = () => ws.send(JSON.stringify({ topic, event: 'phx_join', ref: '1', join_ref: '1', payload: { config: { broadcast: { ack: true, self: false }, presence: { enabled: true, key }, private: false } } }));
+        ws.onmessage = event => {
+          let data; try { data = JSON.parse(event.data); } catch (_) { return; }
+          if (data.event === 'presence_state' || data.event === 'presence_diff') {
+            const presence = data.event === 'presence_state'
+              ? ((data.payload && (data.payload.presence || data.payload)) || {})
+              : ((data.payload && data.payload.joins) || {});
+            const people = presencePeople(presence, key);
+            if (!people.length) return;
+            showOwner(people);
+            settled = true; clearTimeout(timer);
+            state.textContent = people.length + (people.length === 1 ? ' person in room' : ' people in room');
+            state.className = 'state ok';
+            open.href = `milo://join?room=${encodeURIComponent(room)}`;
+            open.classList.remove('disabled');
+          }
+          if (data.event === 'broadcast' && data.payload?.event === 'playback') {
+            updateTrack(data.payload.payload || {});
+          }
+        };
+        ws.onerror = fail;
+        ws.onclose = () => { if (!settled) fail(); };
+      }
+
+      checkRoom();
+    }
   </script>
 </body>
 </html>
