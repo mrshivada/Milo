@@ -276,7 +276,7 @@
         </span>
       </div>
       <div class="track">
-        <img class="cover" id="cover" src="./logo.png" alt="Şarkı kapağı">
+        <img class="cover" id="cover" src="./milo.webp" alt="Şarkı kapağı">
         <div>
           <div class="track-label">ŞU ANDA DİNLİYOR</div>
           <div class="track-title" id="track-title">Şarkı bekleniyor</div>
@@ -298,8 +298,9 @@
   </main>
 
   <script>
-    const room = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
-    const valid = /^[A-Z0-9]{4,12}$/.test(room);
+    const rawRoom = new URLSearchParams(location.search).get('room') || '';
+    const room = rawRoom.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    const valid = room.length >= 3 && room.length <= 24;
     const state = document.querySelector('#state');
     document.querySelector('#room').textContent = valid ? room : 'GEÇERSİZ';
     const open = document.querySelector('#open');
