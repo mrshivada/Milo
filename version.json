@@ -1,7 +1,7 @@
 {
   "version": "0.1.1",
-  "url": "https://miloapp.com.tr/downloads/Milo.exe",
-  "sha256": "35187f4f2759c2ba30fbcc8be16b10ed39de182a75845485a5a725200bf42837",
-  "signature": "untrusted comment: signature from minisign secret key\nRUR6FuSpCsc8jV73zHiZWqGQZ0BTXnO+RI8ttcQd99aX87vkXK/adEI9ZImLIpue3bcE5MnUub9Q17KCoW5mgUNRArdhOv2DGgc=\ntrusted comment: timestamp:1798918324\tfile:Milo.exe\thashed\n/iS9qe+jBCD1GODfwnZdHX3hLSvrfNwJEp5FqWC+1CdaHZxZca6gg7q6Ix6Fy6vg0tHk9vJs18bhzAiKqBqYCw==",
-  "notes": "v0.1.1 güncellemesi: Birlikte Dinle (Realtime) bağlantı ve token yenileme düzeltmeleri, ses tamponu kanal bütünlüğü ve güncelleme imza güvenliği."
+  "url": "https://miloapp.com.tr/downloads/milo-setup.exe",
+  "sha256": "a2007f4c8111fb1f27489f7cf96d78976a4c9b3356a11ef4da4996662f407d42",
+  "signature": "untrusted comment: signature from minisign secret key\nRUR6FuSpCsc8jSYVuoXahkfZor4Jw19hph7g5keXU7DhF2xnyneqt+bYvwys+9XcRRRKGqeOxwKIFanwQIPnzISULM80NKe5jAs=\ntrusted comment: timestamp:1798922582\tfile:milo.exe\thashed\n2i9TyWyiOBLyhylo/Ukpems/nYyEWj8mPiyHGZUfqPvHB05mtQnrvP0SE7SOgM7b/DoAScJ6UkkNzuguK0OzDQ==",
+  "notes": "v0.1.1 güncellemesi: Birlikte Dinle (Realtime) bağlantı ve token yenileme düzeltmeleri, ses tamponu kanal bütünlüğü, uygulama ikonu ve güncelleme imza güvenliği."
 }
