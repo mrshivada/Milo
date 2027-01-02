@@ -3,5 +3,5 @@
   "url": "https://miloapp.com.tr/downloads/milo-setup.exe",
   "sha256": "a2007f4c8111fb1f27489f7cf96d78976a4c9b3356a11ef4da4996662f407d42",
   "signature": "untrusted comment: signature from minisign secret key\nRUR6FuSpCsc8jSYVuoXahkfZor4Jw19hph7g5keXU7DhF2xnyneqt+bYvwys+9XcRRRKGqeOxwKIFanwQIPnzISULM80NKe5jAs=\ntrusted comment: timestamp:1798922582\tfile:milo.exe\thashed\n2i9TyWyiOBLyhylo/Ukpems/nYyEWj8mPiyHGZUfqPvHB05mtQnrvP0SE7SOgM7b/DoAScJ6UkkNzuguK0OzDQ==",
-  "notes": "v0.1.1 güncellemesi: Birlikte Dinle (Realtime) bağlantı ve token yenileme düzeltmeleri, ses tamponu kanal bütünlüğü, uygulama ikonu ve güncelleme imza güvenliği."
+  "notes": "v0.1.1: The App Released."
 }
